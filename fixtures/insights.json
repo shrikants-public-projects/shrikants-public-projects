@@ -1,0 +1,369 @@
+{
+  "cust_001": {
+    "summary": "Northstar is evaluating a three-location deployment and receives around 60 missed calls per week. Sarah is reviewing the proposal with her partners, while Daniel described the after-hours workflow.",
+    "evidenceIds": [
+      "int_002",
+      "int_003",
+      "int_004",
+      "int_005"
+    ],
+    "stakeholderIds": [
+      "contact_001",
+      "contact_002"
+    ],
+    "openRequests": [
+      "Partner review of the proposal"
+    ],
+    "timingConditions": [],
+    "resolvedTopics": [],
+    "recommendation": {
+      "kind": "proposal",
+      "title": "Follow up on the proposal",
+      "reason": "Sarah said she would review the proposal with her partners. The internal note records no response yet.",
+      "contactId": "contact_001",
+      "evidenceIds": [
+        "int_003",
+        "int_004",
+        "int_005"
+      ],
+      "requestEvidenceId": "int_004",
+      "reviewDate": null,
+      "deadline": null,
+      "conditional": false
+    }
+  },
+  "cust_002": {
+    "summary": "Greenfield’s appointment-summary quality improved after Emily reported errors. Her latest question is whether SMS support is planned.",
+    "evidenceIds": [
+      "int_006",
+      "int_008",
+      "int_009"
+    ],
+    "stakeholderIds": [
+      "contact_003"
+    ],
+    "openRequests": [
+      "Whether SMS support is planned"
+    ],
+    "timingConditions": [],
+    "resolvedTopics": [
+      "Appointment-summary quality improved"
+    ],
+    "recommendation": {
+      "kind": "product",
+      "title": "Check SMS plans for Emily",
+      "reason": "Emily asked about SMS support at the August check-in. Verify what you can share before replying.",
+      "contactId": "contact_003",
+      "evidenceIds": [
+        "int_008",
+        "int_009"
+      ],
+      "requestEvidenceId": "int_009",
+      "reviewDate": null,
+      "deadline": null,
+      "conditional": false
+    }
+  },
+  "cust_003": {
+    "summary": "Jason is opening a second location in October and wants to reduce front desk workload. The demo link was sent in July, but a demo was never scheduled.",
+    "evidenceIds": [
+      "int_011",
+      "int_012",
+      "int_013"
+    ],
+    "stakeholderIds": [
+      "contact_004"
+    ],
+    "openRequests": [
+      "Demo has not been scheduled"
+    ],
+    "timingConditions": [
+      "Second location opens in October"
+    ],
+    "resolvedTopics": [],
+    "recommendation": {
+      "kind": "demo",
+      "title": "Offer to schedule a demo",
+      "reason": "Jason has an upcoming expansion and did not book a demo after receiving the link.",
+      "contactId": "contact_004",
+      "evidenceIds": [
+        "int_011",
+        "int_012",
+        "int_013"
+      ],
+      "requestEvidenceId": "int_012",
+      "reviewDate": null,
+      "deadline": null,
+      "conditional": false
+    }
+  },
+  "cust_004": {
+    "summary": "Megan reported occasional hang-ups during response delays. She said things seemed better after the latency update, and the follow-up note closes the issue unless it returns.",
+    "evidenceIds": [
+      "int_014",
+      "int_016",
+      "int_017"
+    ],
+    "stakeholderIds": [
+      "contact_005"
+    ],
+    "openRequests": [],
+    "timingConditions": [],
+    "resolvedTopics": [
+      "Latency issue improved and follow-up closed"
+    ],
+    "recommendation": null
+  },
+  "cust_005": {
+    "summary": "Rachel is weighing the workflow change and received a reference from a Dentrix customer. She expects to make a decision in September.",
+    "evidenceIds": [
+      "int_020",
+      "int_022",
+      "int_023"
+    ],
+    "stakeholderIds": [
+      "contact_006"
+    ],
+    "openRequests": [
+      "Rachel’s decision"
+    ],
+    "timingConditions": [
+      "Rachel expects to decide in September"
+    ],
+    "resolvedTopics": [],
+    "recommendation": {
+      "kind": "wait",
+      "title": "Check in after Rachel’s decision window",
+      "reason": "Rachel has the reference and expects to decide in September. Use 8 September as a suggested review, and check whether she is ready.",
+      "contactId": "contact_006",
+      "evidenceIds": [
+        "int_022",
+        "int_023"
+      ],
+      "requestEvidenceId": "int_023",
+      "reviewDate": "2026-09-08",
+      "deadline": null,
+      "conditional": true
+    }
+  },
+  "cust_006": {
+    "summary": "Call volume increased after Sunrise added a provider. Olivia is considering a second office next year and mentioned that it may need a separate account.",
+    "evidenceIds": [
+      "int_024",
+      "int_025",
+      "int_026"
+    ],
+    "stakeholderIds": [
+      "contact_007"
+    ],
+    "openRequests": [],
+    "timingConditions": [
+      "Possible expansion next year"
+    ],
+    "resolvedTopics": [],
+    "recommendation": {
+      "kind": "expansion",
+      "title": "Review the potential second location",
+      "reason": "Olivia described a possible second office next year. Keep this as a future opportunity.",
+      "contactId": "contact_007",
+      "evidenceIds": [
+        "int_026"
+      ],
+      "requestEvidenceId": "int_026",
+      "reviewDate": "2026-12-01",
+      "deadline": null,
+      "conditional": false
+    }
+  },
+  "cust_007": {
+    "summary": "Michael became more comfortable with AI call answering after hearing sample calls. Pricing was sent in June, with no response recorded in the August internal note.",
+    "evidenceIds": [
+      "int_028",
+      "int_029",
+      "int_030",
+      "int_031"
+    ],
+    "stakeholderIds": [
+      "contact_008"
+    ],
+    "openRequests": [
+      "Response to pricing"
+    ],
+    "timingConditions": [],
+    "resolvedTopics": [],
+    "recommendation": {
+      "kind": "pricing",
+      "title": "Send a gentle pricing follow-up",
+      "reason": "Michael asked for pricing after hearing the call samples. The August note records no response.",
+      "contactId": "contact_008",
+      "evidenceIds": [
+        "int_029",
+        "int_030",
+        "int_031"
+      ],
+      "requestEvidenceId": "int_030",
+      "reviewDate": null,
+      "deadline": null,
+      "conditional": false
+    }
+  },
+  "cust_008": {
+    "summary": "Natalie enabled Spanish after reviewing the configuration options. Early patient feedback was positive.",
+    "evidenceIds": [
+      "int_033",
+      "int_034",
+      "int_035"
+    ],
+    "stakeholderIds": [
+      "contact_009"
+    ],
+    "openRequests": [],
+    "timingConditions": [],
+    "resolvedTopics": [
+      "Spanish configuration enabled"
+    ],
+    "recommendation": null
+  },
+  "cust_009": {
+    "summary": "Chris responded positively to pricing and asked whether onboarding could finish before 15 September. The team still needs to verify availability.",
+    "evidenceIds": [
+      "int_037",
+      "int_039",
+      "int_040"
+    ],
+    "stakeholderIds": [
+      "contact_010"
+    ],
+    "openRequests": [
+      "Whether onboarding can finish before 15 September"
+    ],
+    "timingConditions": [
+      "Requested onboarding before 15 September"
+    ],
+    "resolvedTopics": [],
+    "recommendation": {
+      "kind": "deadline",
+      "title": "Check onboarding capacity",
+      "timingLabel": "Before 15 Sep",
+      "timingKind": "stated",
+      "reason": "Chris asked about onboarding before 15 September. Check capacity before replying.",
+      "contactId": "contact_010",
+      "evidenceIds": [
+        "int_039",
+        "int_040"
+      ],
+      "requestEvidenceId": "int_039",
+      "reviewDate": null,
+      "deadline": "2026-09-15",
+      "conditional": false
+    }
+  },
+  "cust_010": {
+    "summary": "Amanda said missed calls decreased and asked about reporting options, which were shared in April. Current records show satisfaction and a long gap in contact.",
+    "evidenceIds": [
+      "int_041",
+      "int_042",
+      "int_043",
+      "int_044"
+    ],
+    "stakeholderIds": [
+      "contact_011"
+    ],
+    "openRequests": [],
+    "timingConditions": [],
+    "resolvedTopics": [
+      "Reporting options shared"
+    ],
+    "recommendation": {
+      "kind": "feedback",
+      "title": "Consider a relationship check-in",
+      "reason": "Amanda previously reported positive results. A brief check-in could gather feedback after the long gap.",
+      "contactId": "contact_011",
+      "evidenceIds": [
+        "int_041",
+        "int_043",
+        "int_044"
+      ],
+      "requestEvidenceId": "int_044",
+      "reviewDate": "2026-09-10",
+      "deadline": null,
+      "conditional": false
+    }
+  },
+  "cust_011": {
+    "summary": "Laura handles operations and wants centralized reporting. Brian approves the budget, which was delayed until their September planning meeting.",
+    "evidenceIds": [
+      "int_045",
+      "int_046",
+      "int_047",
+      "int_048",
+      "int_049",
+      "int_050"
+    ],
+    "stakeholderIds": [
+      "contact_012",
+      "contact_013"
+    ],
+    "openRequests": [
+      "Budget approval"
+    ],
+    "timingConditions": [
+      "Wait for September planning meeting"
+    ],
+    "resolvedTopics": [],
+    "recommendation": {
+      "kind": "wait",
+      "title": "Wait for September planning",
+      "reason": "Laura asked for space while budgeting is delayed. Review the status internally before considering outreach.",
+      "contactId": "contact_013",
+      "evidenceIds": [
+        "int_046",
+        "int_047",
+        "int_048",
+        "int_049",
+        "int_050"
+      ],
+      "requestEvidenceId": "int_049",
+      "reviewDate": "2026-09-15",
+      "deadline": null,
+      "conditional": true
+    }
+  },
+  "cust_012": {
+    "summary": "Central Avenue is evaluating the product to cover missed calls while staff are busy. Kevin reviewed contract length and cancellation terms, and Julia asked for a discussion about implementation.",
+    "evidenceIds": [
+      "int_052",
+      "int_054",
+      "int_055",
+      "int_056"
+    ],
+    "stakeholderIds": [
+      "contact_014",
+      "contact_015"
+    ],
+    "openRequests": [
+      "Schedule this week’s implementation discussion"
+    ],
+    "timingConditions": [
+      "Julia asked to speak this week"
+    ],
+    "resolvedTopics": [],
+    "recommendation": {
+      "kind": "schedule",
+      "title": "Arrange an implementation call",
+      "timingLabel": "This week",
+      "timingKind": "inferred",
+      "reason": "Julia asked for a short call this week after contract details were sent to Kevin.",
+      "contactId": "contact_015",
+      "evidenceIds": [
+        "int_054",
+        "int_055",
+        "int_056"
+      ],
+      "requestEvidenceId": "int_056",
+      "reviewDate": null,
+      "deadline": "2026-09-04",
+      "conditional": false
+    }
+  }
+}

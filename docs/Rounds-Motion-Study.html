@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rounds · Motion study</title>
+<style>
+*{box-sizing:border-box}
+:root {
+  color-scheme:light; --desk:#f0f1f3; --paper:#fcfcfd; --ink:#191b20; --sub:#545c68;
+  --glass:rgb(255 255 255/.7); --line:rgb(22 28 38/.11); --raised:#fff; --action:#20232a;
+  --label:#fff; --hot:#922f45; --rim:rgb(255 255 255/.9); --focus:#315bc3;
+  --shadow:0 2px 3px #14182106,0 14px 32px -16px #14182126;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+:root[data-theme="dark"] {
+  color-scheme:dark; --desk:#101216; --paper:#1b1e24; --ink:#f4f5f7; --sub:#b1b8c4;
+  --glass:rgb(43 47 56/.76); --line:rgb(235 240 255/.14); --raised:#3a3e47; --action:#f3f4f8;
+  --label:#14171d; --hot:#ffadb9; --rim:#ffffff20; --focus:#a7c2ff;
+  --shadow:0 3px 8px #0002,0 16px 36px -15px #0006;
+}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.46 "DM Sans","Segoe UI",system-ui,sans-serif}
+h1,h2,h3,p,blockquote{margin:0}
+button,input,textarea{color:inherit;font:inherit}
+button,summary{cursor:pointer}
+button{border:0;background:none;display:inline-flex;gap:8px;align-items:center;justify-content:center;font-size:14px;font-weight:500;min-height:44px;padding:0 14px;border-radius:12px}
+button:hover{background:var(--line)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none;flex-shrink:0}
+header,main{width:min(1280px,100% - 64px);margin:auto}
+header{height:88px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
+.brand,.right,.flex,.controls,.nameband,.setting,.who,.timestamp{display:flex;align-items:center;gap:12px}
+.brand{font-size:25px;letter-spacing:-1px;font-weight:600}
+.mark{position:relative;width:34px;height:24px}
+.mark:before,.mark:after{content:"";position:absolute;width:23px;height:23px;border-radius:50%;background:var(--ink)}
+.mark:after{left:11px;opacity:.44}
+.right{justify-self:end;font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums}
+nav,.round,.face{background:var(--glass);border:1px solid var(--rim);box-shadow:var(--shadow);backdrop-filter:blur(16px)}
+nav{display:grid;grid-template-columns:repeat(3,1fr);padding:4px;border-radius:32px;position:relative;isolation:isolate}
+nav button{border-radius:30px;position:relative;color:var(--sub)}
+nav button[aria-current]{color:var(--ink)}
+nav button:hover{background:none;color:var(--ink)}
+#thumb{width:calc((100% - 8px)/3);position:absolute;left:4px;top:4px;bottom:4px;border-radius:24px;background:var(--raised);box-shadow:0 1px 5px #0002;transition:transform 280ms var(--ease)}
+.round{border-radius:50%;padding:0;width:44px;color:var(--ink)}
+main{display:grid;grid-template-columns:minmax(0,47fr) minmax(0,53fr);gap:24px;height:calc(100dvh - 116px)}
+#list,.sheet{min-width:0;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+#list{margin:0 -16px;padding:4px 16px 24px}
+h1{font-size:40px;line-height:44px;letter-spacing:-.035em;font-weight:500}
+h2{font-size:30px;letter-spacing:-.03em;line-height:1.2;font-weight:500}
+h3,.slipname{font-size:21px;font-weight:500;letter-spacing:-.025em;line-height:1.2}
+small,.muted,.meta,.label,.timestamp{font-size:14px;line-height:20px;color:var(--sub)}
+.count{margin-top:6px}
+.label{font-weight:500;margin:22px 0 12px}
+.deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.slip{display:block;padding:0;text-align:left;border-radius:24px;isolation:isolate;position:relative;min-width:0}
+.slip:only-child{grid-column:1/-1}
+.slip:hover{background:transparent}
+.face{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:5px;padding:20px;min-height:222px;height:100%;border-radius:24px;transition:transform .16s var(--ease),box-shadow .16s var(--ease)}
+.slip[aria-current] .face{box-shadow:inset 0 0 0 1.2px color-mix(in srgb,var(--ink) 62%,transparent),var(--shadow)}
+.slip:focus-visible .face{transform:translateY(-3px)}
+@media(hover:hover){.slip:hover .face{transform:translateY(-3px)}}
+.slip:active .face{transform:translateY(1px)}
+.arrive{animation:arrive .32s var(--ease) both}
+.arrive:nth-child(2){animation-delay:52ms}
+@keyframes arrive{from{transform:translateY(10px) scale(.982);opacity:.66}}
+.timing{font-weight:600;font-size:14px;color:var(--hot);min-height:72px;padding-right:86px}
+.art{position:absolute;right:16px;top:12px;width:76px;aspect-ratio:1;pointer-events:none}
+.disc{position:absolute;inset:0;border-radius:50%;overflow:hidden;filter:blur(1.6px);transform:rotate(-20deg)}
+.disc:before{content:"";position:absolute;inset:-6%;background:radial-gradient(ellipse 55% 78% at 90% 76%,#281343 3%,#632142 39%,transparent 65%),radial-gradient(ellipse 65% 44% at 40% 85%,#fa125e,transparent 78%),radial-gradient(ellipse 68% 54% at 21% 15%,#ffe4ab 8%,transparent 76%),linear-gradient(125deg,#ffb94e,#ee4052 48%,#bb2668);filter:blur(5px)}
+.disc:after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 5px 4px 9px #fff6,inset -5px -3px 10px #ff779388}
+.amber .disc:before{background:radial-gradient(ellipse 80% 52% at 16% 79%,#434058,transparent 76%),linear-gradient(120deg,#fff5d1 9%,#ffb554 47%,#e3734c 65%,#ffc9b4 86%)}
+.slip:not([aria-current]) .art{opacity:.72;filter:saturate(.64)}
+.slip[aria-current] .art:before{position:absolute;content:"";inset:1px -6px -3px 5px;border-radius:50%;border:1px solid var(--line);transition:transform .16s var(--ease)}
+.slip:hover .art:before{transform:translate(2px,-2px)}
+.verb{font-weight:400}
+.who{justify-content:space-between;margin-top:auto;padding-top:8px;color:var(--sub)}
+.row{display:flex;width:100%;text-align:left;justify-content:space-between;padding:10px 8px;gap:12px;border-radius:0;min-height:66px;border-bottom:1px solid var(--line)}
+.row strong,.row small{display:block}
+.row strong{font-size:16px;font-weight:500}
+.row svg{color:var(--sub)}
+.row[aria-current],.row:hover{border-radius:12px;background:var(--glass)}
+summary{padding:13px 0;color:var(--sub);font-size:14px;font-weight:500}
+details{border-bottom:1px solid var(--line)}
+.sheet,dialog{background:var(--paper);border-radius:28px;box-shadow:var(--shadow);padding:32px;border:1px solid var(--rim)}
+.nameband,.setting{justify-content:space-between;flex-wrap:wrap}
+.nameband p,.setting p{margin-top:4px}
+.outline{box-shadow:inset 0 0 0 1px var(--line)}
+.primary,.primary:hover{background:var(--action);color:var(--label)}
+.primary:hover{opacity:.9}
+.rule{border-top:1px solid var(--line);margin-top:24px;padding-top:24px}
+.kicker{color:var(--hot);font-weight:500;font-size:14px;margin-bottom:8px}
+.reason{margin-top:10px}
+blockquote{border-left:2px solid var(--line);padding-left:16px;margin-top:22px}
+.timestamp{gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.controls{flex-wrap:wrap;gap:8px;margin-top:20px}
+.sectiontitle{font-size:16px;font-weight:600;margin-bottom:8px}
+.person{display:flex;align-items:center;gap:12px;padding:8px 0}
+.avatar{width:40px;height:40px;flex:none;border-radius:50%;background:var(--desk);display:grid;place-items:center;font-size:14px}
+.sheet small{display:block;overflow-wrap:anywhere}
+.event{font-size:15px;margin:12px 0 20px}
+#settings{display:none;grid-column:1/-1;width:min(100%,800px);margin:auto;max-height:100%}
+body[data-view="settings"] #list,body[data-view="settings"] #detail{display:none}
+body[data-view="settings"] #settings{display:block;margin-top:0}
+.setting{padding:18px 0;border-bottom:1px solid var(--line)}
+.setting>div:first-child{max-width:70%}
+.setting strong{font-weight:500}
+#tray{width:64px;height:52px;stroke-width:1.25}
+#tray .leaf{transition:transform .2s var(--ease)}
+.sample:hover .leaf,.sample:focus-within .leaf{transform:translateY(-4px)}
+#notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:4px 10px 4px 18px;z-index:3;background:var(--action);color:var(--label);box-shadow:var(--shadow);border-radius:18px;display:flex;align-items:center;gap:8px;font-size:14px;max-width:94%}
+#notice:empty{display:none}
+dialog{width:min(540px,94vw);color:var(--ink)}
+dialog::backdrop{background:#10121655}
+dialog[open]{animation:arrive .21s var(--ease)}
+input[type=search],textarea{border:1px solid var(--line);background:var(--paper);border-radius:12px;display:block;width:100%;padding:12px;margin:16px 0}
+textarea{resize:vertical;min-height:160px}
+input[type=range]{accent-color:var(--ink);width:110px}
+.back{display:none}
+@media(max-width:1100px){
+ .slipname{font-size:19px}.face{padding:16px}.art{width:64px}.timing{padding-right:66px;min-height:64px}
+ .sheet{padding:24px}.right{gap:6px}.right span{font-size:13px}
+}
+@media(max-width:900px){
+ header,main{width:calc(100% - 32px)}
+ header{height:72px;display:flex;justify-content:space-between;gap:6px}
+ .brand{font-size:21px;gap:6px}
+ nav{position:fixed;z-index:2;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(440px,100% - 32px);background:color-mix(in srgb,var(--paper) 85%,transparent)}
+ nav button{padding:0 4px}
+ main{display:block;height:auto;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+ #list{overflow:visible;margin:0;padding:0 0 12px}
+ #detail,body[data-detail="true"] #list{display:none}
+ body[data-detail="true"]:not([data-view="settings"]) #detail{display:block}
+ .back{display:flex;margin-bottom:12px;padding:0}
+ h1{font-size:32px;line-height:36px}h2{font-size:26px}
+ #notice{bottom:calc(80px + env(safe-area-inset-bottom));width:max-content}
+ .sheet,dialog{padding:20px}
+}
+@media(max-width:600px){
+ .deck{grid-template-columns:1fr;gap:12px}
+ .face{min-height:146px;gap:4px;padding:16px 88px 16px 16px}
+ .timing{min-height:0;padding:0;margin-bottom:4px}
+ .art{top:20px;right:14px;width:60px}
+ .who{padding-top:4px}.who svg{position:absolute;bottom:20px;right:28px}
+ .setting>div:first-child{max-width:100%}.right span{font-size:12px}
+ .label{margin-top:18px}
+}
+@media(max-width:360px){.mark{display:none}.face{padding-right:76px}.art{width:52px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-transparency:reduce){nav,.face,.round{background:var(--paper);backdrop-filter:none}}
+</style>
+</head>
+<body data-view="today">
+<header>
+  <div class="brand"><span class="mark" aria-hidden="true"></span>Rounds</div>
+  <nav aria-label="Main"><span id="thumb"></span><button data-tab="today" aria-current="page">Today</button><button data-tab="practices">Practices</button><button data-tab="settings">Settings</button></nav>
+  <div class="right"><span>Demo date · 1 Sep 2026</span><button class="round" id="theme" aria-label="Switch to dark mode"></button></div>
+</header>
+<main>
+  <section id="list" aria-label="Practices and follow-ups"></section>
+  <article id="detail" class="sheet"></article>
+  <section id="settings" class="sheet">
+    <h1>Settings</h1>
+    <p class="muted count">Motion study · Sample data stays in this tab. Reload to start again.</p>
+    <div class="setting"><div><strong>Appearance</strong><p class="muted">Change the glass and reading surface together.</p></div><button id="appearance" class="outline">Switch to dark</button></div>
+    <div class="setting"><div><strong>Interface sounds</strong><p class="muted">Synthesized previews for the three gestures.</p></div><button class="outline" id="sound" aria-pressed="false">Off</button></div>
+    <div class="setting"><label for="volume">Volume</label><div class="flex"><input id="volume" type="range" value="25" min="0" max="100"><button class="outline" id="preview">Preview sound</button></div></div>
+    <h3 style="margin-top:28px">Interaction capture</h3>
+    <div class="setting"><div><strong>Voice notes</strong><p class="muted">Review a dictated recap before adding it to a practice.</p></div><button data-sample="voice" class="outline">Try transcript</button></div>
+    <div class="setting sample"><div class="flex"><svg viewBox="0 0 64 52" id="tray" aria-hidden="true"><path d="M4 26 32 12 60 26 32 40Z M4 26v8l28 14 28-14v-8 M32 40v8"/><path d="m9 22 23-12 23 12-23 12Z"/><path class="leaf" d="m9 17 23-12 23 12-23 12Z"/></svg><div><strong>Email review</strong><p class="muted">Sample inbox · Gmail disconnected</p></div></div><button class="outline" data-sample="email">Review email</button></div>
+    <div class="setting"><div><strong>AI suggestions</strong><p class="muted">The study runs locally without a model.</p></div><span class="muted">Off</span></div>
+  </section>
+</main>
+<div id="notice" role="status"></div>
+<dialog id="modal" aria-labelledby="dialog-title"></dialog>
+<script type="application/json" id="seed">[{"id":"cust_012","name":"Central Avenue Dentistry","status":"Prospect","last":"2026-08-31","group":"urgent","initial":"urgent","title":"Arrange an implementation call","contact":"Julia Morris","kind":"schedule","timing":"This week","reason":"Julia asked for a short call this week after contract details were sent to Kevin.","summary":"Central Avenue is evaluating the product to cover missed calls while staff are busy. Kevin reviewed contract length and cancellation terms, and Julia asked for a discussion about implementation.","draft":"Hi Julia,\n\nThanks for asking about implementation. I'd be happy to set up a short call with you and Kevin this week. Could you share a couple of times that work for both of you?\n\nBest,\nShrikant","people":[["Kevin Patel","kevin@centralavenuedentistry.example","Owner"],["Julia Morris","julia@centralavenuedentistry.example","Front Desk Manager"]],"events":[["int_056","cust_012","Julia Morris","email","2026-08-31","Julia asked if we can schedule a short follow-up this week to discuss implementation."],["int_055","cust_012","Kevin Patel","email","2026-08-27","Sent contract details."],["int_054","cust_012","Kevin Patel","meeting","2026-08-27","Demo completed with Kevin and Julia. Kevin asked about contract length and cancellation terms."],["int_053","cust_012","Julia Morris","email","2026-08-25","Julia requested a demo for Kevin."],["int_052","cust_012","Julia Morris","call","2026-08-25","Julia said they miss calls during lunch and when both front desk staff are helping patients."],["int_051","cust_012","Kevin Patel","email","2026-08-24","Kevin filled out the contact form asking for pricing."]],"evidence":["int_054","int_055","int_056"],"anchor":"int_056"},{"id":"cust_009","name":"Parkview Dental Studio","status":"Prospect","last":"2026-08-20","group":"urgent","initial":"urgent","title":"Check onboarding capacity","contact":"Chris Evans","kind":"deadline","timing":"Before 15 Sep","reason":"Chris asked about onboarding before 15 September. Check capacity before replying.","summary":"Chris responded positively to pricing and asked whether onboarding could finish before 15 September. The team still needs to verify availability.","draft":null,"people":[["Chris Evans","chris@parkviewdental.example","Dentist"]],"events":[["int_040","cust_009","Chris Evans","Internal note","2026-08-20","Need to confirm onboarding timeline. High-intent prospect."],["int_039","cust_009","Chris Evans","email","2026-08-20","Chris replied that pricing looks reasonable and asked whether onboarding can be completed before September 15."],["int_038","cust_009","Chris Evans","email","2026-08-19","Sent pricing after demo."],["int_037","cust_009","Chris Evans","meeting","2026-08-19","Demo completed. Chris was especially interested in handling new-patient calls."],["int_036","cust_009","Chris Evans","email","2026-08-17","Chris requested a demo after seeing the product recommended in a dental owner group."]],"evidence":["int_039","int_040"],"anchor":"int_039"},{"id":"cust_001","name":"Northstar Dental Group","status":"Prospect","last":"2026-08-23","group":"follow","initial":"follow","title":"Follow up on the proposal","contact":"Sarah Mitchell","kind":"proposal","timing":null,"reason":"Sarah said she would review the proposal with her partners. The internal note records no response yet.","summary":"Northstar is evaluating a three-location deployment and receives around 60 missed calls per week. Sarah is reviewing the proposal with her partners, while Daniel described the after-hours workflow.","draft":"Hi Sarah,\n\nI wanted to check in on the proposal and see if you or your partners had any questions. I'm happy to talk through the setup together.\n\nBest,\nShrikant","people":[["Sarah Mitchell","sarah@northstardental.example","Owner"],["Daniel Kim","daniel@northstardental.example","Office Manager"]],"events":[["int_005","cust_001","Sarah Mitchell","Internal note","2026-08-29","No response yet after proposal. Follow-up may be appropriate."],["int_004","cust_001","Sarah Mitchell","email","2026-08-23","Sent proposal. Sarah said she would review it with her partners early next week."],["int_003","cust_001","Sarah Mitchell","meeting","2026-08-22","Demo went well. Sarah liked appointment booking and call summaries. She asked for a proposal for 3 locations."],["int_002","cust_001","Daniel Kim","call","2026-08-20","Daniel explained they receive around 60 missed calls per week and currently use voicemail after 5 PM."],["int_001","cust_001","Sarah Mitchell","email","2026-08-18","Sarah asked for pricing and wanted to understand whether the product can handle after-hours calls."]],"evidence":["int_003","int_004","int_005"],"anchor":"int_004"},{"id":"cust_002","name":"Greenfield Pediatrics","status":"Customer","last":"2026-08-26","group":"follow","initial":"follow","title":"Check SMS plans for Emily","contact":"Emily Carter","kind":"product","timing":null,"reason":"Emily asked about SMS support at the August check-in. Verify what you can share before replying.","summary":"Greenfield’s appointment-summary quality improved after Emily reported errors. Her latest question is whether SMS support is planned.","draft":null,"people":[["Emily Carter","emily@greenfieldpediatrics.example","Practice Manager"]],"events":[["int_009","cust_002","Emily Carter","meeting","2026-08-26","Quarterly check-in. Emily asked whether SMS support is planned because patients increasingly text the office."],["int_008","cust_002","Emily Carter","email","2026-07-03","Emily confirmed the summary quality has improved."],["int_007","cust_002","Emily Carter","email","2026-06-11","Sent instructions for reporting summary issues."],["int_006","cust_002","Emily Carter","call","2026-06-10","Emily said the team is generally happy but occasionally sees incorrect appointment reasons in summaries."]],"evidence":["int_008","int_009"],"anchor":"int_009"},{"id":"cust_003","name":"Riverbend Orthodontics","status":"Prospect","last":"2026-07-22","group":"follow","initial":"follow","title":"Offer to schedule a demo","contact":"Jason Lee","kind":"demo","timing":null,"reason":"Jason has an upcoming expansion and did not book a demo after receiving the link.","summary":"Jason is opening a second location in October and wants to reduce front desk workload. The demo link was sent in July, but a demo was never scheduled.","draft":"Hi Jason,\n\nWould you like to find a time for a short walkthrough? I'd be happy to discuss how this could fit your front desk workflow.\n\nBest,\nShrikant","people":[["Jason Lee","jason@riverbendortho.example","Owner"]],"events":[["int_013","cust_003","Jason Lee","Internal note","2026-08-05","Jason never scheduled the demo. No follow-up has been sent since July."],["int_012","cust_003","Jason Lee","email","2026-07-22","Sent demo scheduling link."],["int_011","cust_003","Jason Lee","call","2026-07-21","Jason is opening a second location in October. Interested in reducing front desk workload."],["int_010","cust_003","Jason Lee","email","2026-07-18","Jason responded to an outbound email and asked for more information."]],"evidence":["int_011","int_012","int_013"],"anchor":"int_012"},{"id":"cust_007","name":"Lakeside Dental Care","status":"Prospect","last":"2026-06-28","group":"follow","initial":"follow","title":"Send a gentle pricing follow-up","contact":"Michael Grant","kind":"pricing","timing":null,"reason":"Michael asked for pricing after hearing the call samples. The August note records no response.","summary":"Michael became more comfortable with AI call answering after hearing sample calls. Pricing was sent in June, with no response recorded in the August internal note.","draft":"Hi Michael,\n\nI wanted to see if you had any questions about the pricing details I shared. Happy to help if you're still evaluating.\n\nBest,\nShrikant","people":[["Michael Grant","michael@lakesidedental.example","Owner"]],"events":[["int_031","cust_007","Michael Grant","Internal note","2026-08-01","No response after pricing. Prospect has been inactive for over a month."],["int_030","cust_007","Michael Grant","email","2026-06-28","Sent pricing details."],["int_029","cust_007","Michael Grant","email","2026-06-27","Michael said the calls sounded better than expected and asked about pricing."],["int_028","cust_007","Michael Grant","email","2026-06-24","Sent sample call recordings."],["int_027","cust_007","Michael Grant","call","2026-06-23","Michael was interested in AI answering but worried patients would dislike talking to an AI."]],"evidence":["int_029","int_030","int_031"],"anchor":"int_030"},{"id":"cust_005","name":"BrightSmile Dental","status":"Prospect","last":"2026-08-25","group":"later","initial":"later","title":"Check in after Rachel’s decision window","contact":"Rachel Adams","kind":"wait","timing":null,"reason":"Rachel has the reference and expects to decide in September. Use 8 September as a suggested review, and check whether she is ready.","summary":"Rachel is weighing the workflow change and received a reference from a Dentrix customer. She expects to make a decision in September.","draft":null,"people":[["Rachel Adams","rachel@brightsmile.example","Owner"]],"events":[["int_023","cust_005","Rachel Adams","email","2026-08-25","Rachel thanked us for the information and said she expects to make a decision in September."],["int_022","cust_005","Rachel Adams","email","2026-08-13","Sent customer reference and case study."],["int_021","cust_005","Rachel Adams","email","2026-08-12","Rachel asked for a customer reference who also uses Dentrix."],["int_020","cust_005","Rachel Adams","meeting","2026-08-11","Demo completed. Rachel was interested but concerned about changing workflows."],["int_019","cust_005","Rachel Adams","call","2026-08-07","Rachel currently has two receptionists but struggles during lunch and peak hours."],["int_018","cust_005","Rachel Adams","email","2026-08-05","Rachel asked whether the system integrates with Dentrix."]],"evidence":["int_022","int_023"],"anchor":"int_023"},{"id":"cust_011","name":"Evergreen Dental Partners","status":"Prospect","last":"2026-08-14","group":"later","initial":"later","title":"Wait for September planning","contact":"Laura Stone","kind":"wait","timing":null,"reason":"Laura asked for space while budgeting is delayed. Review the status internally before considering outreach.","summary":"Laura handles operations and wants centralized reporting. Brian approves the budget, which was delayed until their September planning meeting.","draft":null,"people":[["Brian Chen","brian@evergreendental.example","Owner"],["Laura Stone","laura@evergreendental.example","Operations Manager"]],"events":[["int_050","cust_011","Laura Stone","Internal note","2026-08-14","Do not push aggressively before September planning meeting."],["int_049","cust_011","Laura Stone","call","2026-08-14","Laura said Brian is still interested but budgeting has been delayed until their September planning meeting."],["int_048","cust_011","Brian Chen","email","2026-07-10","Sent enterprise pricing to Brian."],["int_047","cust_011","Laura Stone","meeting","2026-07-09","Demo with Laura. She liked reporting but needs approval from Brian."],["int_046","cust_011","Laura Stone","call","2026-07-05","Laura handles operations. She said centralized reporting and location-level configuration are important."],["int_045","cust_011","Brian Chen","email","2026-07-02","Brian asked about support for a five-location dental group."]],"evidence":["int_046","int_047","int_048","int_049","int_050"],"anchor":"int_049"},{"id":"cust_006","name":"Sunrise Pediatric Dentistry","status":"Customer","last":"2026-08-28","group":"later","initial":"later","title":"Review the potential second location","contact":"Olivia Turner","kind":"expansion","timing":null,"reason":"Olivia described a possible second office next year. Keep this as a future opportunity.","summary":"Call volume increased after Sunrise added a provider. Olivia is considering a second office next year and mentioned that it may need a separate account.","draft":null,"people":[["Olivia Turner","olivia@sunrisepediatric.example","Practice Administrator"]],"events":[["int_026","cust_006","Olivia Turner","call","2026-08-28","Olivia mentioned they are considering opening another office next year and may need a second account."],["int_025","cust_006","Olivia Turner","email","2026-04-10","Shared instructions for adding another scheduling provider."],["int_024","cust_006","Olivia Turner","meeting","2026-04-09","Olivia said call volume has increased significantly since adding another provider."]],"evidence":["int_026"],"anchor":"int_026"},{"id":"cust_010","name":"Willow Creek Dental","status":"Customer","last":"2026-04-01","group":"later","initial":"later","title":"Consider a relationship check-in","contact":"Amanda Foster","kind":"feedback","timing":null,"reason":"Amanda previously reported positive results. A brief check-in could gather feedback after the long gap.","summary":"Amanda said missed calls decreased and asked about reporting options, which were shared in April. Current records show satisfaction and a long gap in contact.","draft":"Hi Amanda,\n\nHow have things been going with the service? I'd welcome any feedback or questions.\n\nBest,\nShrikant","people":[["Amanda Foster","amanda@willowcreekdental.example","Practice Manager"]],"events":[["int_044","cust_010","Amanda Foster","Internal note","2026-04-01","Customer appears satisfied. No recent engagement."],["int_043","cust_010","Amanda Foster","email","2026-04-01","Shared current reporting options."],["int_042","cust_010","Amanda Foster","email","2026-03-18","Amanda asked if call analytics could be included in a monthly report."],["int_041","cust_010","Amanda Foster","call","2026-03-16","Amanda said the system has reduced missed calls noticeably."]],"evidence":["int_041","int_043","int_044"],"anchor":"int_044"},{"id":"cust_008","name":"Maple Grove Orthodontics","status":"Customer","last":"2026-07-20","group":"quiet","initial":"quiet","title":"No immediate action","timing":null,"reason":"The latest evidence supports leaving this closed.","summary":"Natalie enabled Spanish after reviewing the configuration options. Early patient feedback was positive.","draft":null,"people":[["Natalie Young","natalie@maplegroveortho.example","Office Manager"]],"events":[["int_035","cust_008","Natalie Young","email","2026-07-20","Natalie confirmed they enabled Spanish and early feedback is positive."],["int_034","cust_008","Natalie Young","email","2026-07-10","Sent configuration options for Spanish."],["int_033","cust_008","Natalie Young","call","2026-07-08","Discussed multilingual support. Roughly 20% of their patients prefer Spanish."],["int_032","cust_008","Natalie Young","email","2026-07-07","Natalie asked whether the system can recognize Spanish-speaking patients."]],"evidence":["int_033","int_034","int_035"]},{"id":"cust_004","name":"Oak & Pine Family Dental","status":"Customer","last":"2026-06-02","group":"quiet","initial":"quiet","title":"No immediate action","timing":null,"reason":"The latest evidence supports leaving this closed.","summary":"Megan reported occasional hang-ups during response delays. She said things seemed better after the latency update, and the follow-up note closes the issue unless it returns.","draft":null,"people":[["Megan Brooks","megan@oakpinedental.example","Office Manager"]],"events":[["int_017","cust_004","Megan Brooks","Internal note","2026-06-02","No additional follow-up required unless issue returns."],["int_016","cust_004","Megan Brooks","email","2026-06-02","Checked in after latency update. Megan said things seem better."],["int_015","cust_004","Megan Brooks","call","2026-05-15","Explained upcoming latency improvements. Megan said the issue was not urgent."],["int_014","cust_004","Megan Brooks","email","2026-05-14","Megan reported that patients sometimes hang up when there is a longer response delay."]],"evidence":["int_014","int_016","int_017"]}]</script>
+<script>
+const $ = selector => document.querySelector(selector)
+const seed = JSON.parse($('#seed').textContent)
+const list = $('#list'), detail = $('#detail'), modal = $('#modal')
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+const narrow = matchMedia('(max-width:900px)')
+const paths = {
+  arrow:'M5 12h14m-6-6 6 6-6 6', chevron:'m9 6 6 6-6 6', back:'M19 12H5m6 6-6-6 6-6',
+  moon:'M20.9 13.4A9 9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z',
+  sun:'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0',
+  add:'M12 5v14M5 12h14', mail:'M3 5h18v14H3ZM3 6l9 7 9-7',
+  check:'M4 12l5 5L20 6', clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2'
+}
+const icon = name => '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[name]+'"/></svg>'
+const escapeText = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const byId = id => seed.find(p => p.id === id)
+const prettyDate = date => new Date(date+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'})
+let selected = seed[0], view = 'today', firstPaint = true, search = '', returnY = 0
+let soundEnabled = false, audioContext, lastSound = -Infinity
+const activeSources = new Set()
+function play(kind, preview = false) {
+  if ((!soundEnabled && !preview) || !window.AudioContext || document.hidden) return
+  if (performance.now()-lastSound < 100) return
+  lastSound = performance.now()
+  try {
+    audioContext ||= new AudioContext()
+    if (audioContext.state === 'suspended') audioContext.resume().catch(()=>{})
+    const [start,end,duration] = {tab:[730,390,.048],open:[460,210,.074],settle:[640,325,.128]}[kind]
+    const osc = audioContext.createOscillator(), volume = audioContext.createGain(), now = audioContext.currentTime
+    osc.frequency.setValueAtTime(start,now)
+    osc.frequency.exponentialRampToValueAtTime(end,now+duration)
+    volume.gain.setValueAtTime(0,now)
+    volume.gain.linearRampToValueAtTime(Number($('#volume').value)*.0014,now+.003)
+    volume.gain.exponentialRampToValueAtTime(.00001,now+duration)
+    osc.connect(volume).connect(audioContext.destination)
+    activeSources.add(osc)
+    osc.onended = () => activeSources.delete(osc)
+    osc.start(now)
+    osc.stop(now+duration)
+  } catch { $('#sound').textContent='Unavailable' }
+}
+$('#sound').onclick = event => {
+  soundEnabled = !soundEnabled
+  event.currentTarget.textContent = soundEnabled ? 'On' : 'Off'
+  event.currentTarget.setAttribute('aria-pressed',soundEnabled)
+  if (soundEnabled) play('tab')
+  else for (const source of activeSources) source.stop()
+}
+$('#preview').onclick = () => play('settle',true)
+let dark = false, transition, intent = 0
+function applyTheme() {
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+  $('#theme').innerHTML = icon(dark ? 'sun' : 'moon')
+  $('#theme').setAttribute('aria-label','Switch to '+(dark ? 'light' : 'dark')+' mode')
+  $('#appearance').textContent = dark ? 'Switch to light' : 'Switch to dark'
+}
+async function switchTheme(event) {
+  const rect = event.currentTarget.getBoundingClientRect()
+  const x = rect.left+rect.width/2, y = rect.top+rect.height/2
+  const radius = Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+2
+  const id = ++intent
+  dark = !dark
+  transition?.skipTransition()
+  play('tab')
+  if (reduced.matches || !document.startViewTransition) return applyTheme()
+  try {
+    const next = document.startViewTransition(()=>{ if (id === intent) applyTheme() })
+    transition = next
+    await next.ready
+    if (id !== intent) return
+    document.documentElement.animate({
+      clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+radius+'px at '+x+'px '+y+'px)']
+    },{duration:820,easing:'cubic-bezier(.33,0,.22,1)',pseudoElement:'::view-transition-new(root)'})
+    await next.finished
+  } catch { if (id === intent) applyTheme() }
+  finally { if (id === intent) transition = null }
+}
+$('#theme').onclick = $('#appearance').onclick = switchTheme
+applyTheme()
+function row(p) {
+  return '<button class="row" data-id="'+p.id+'"><span><strong>'+p.name+'</strong><small>'+
+    p.title+(p.contact ? ' · '+p.contact : '')+'</small></span>'+icon('chevron')+'</button>'
+}
+function slip(p) {
+  return '<button class="slip '+(firstPaint?'arrive ':'')+(p.kind==='deadline'?'amber':'')+'" data-id="'+p.id+'">'+
+    '<span class="face"><span class="timing">'+p.timing+'</span><span class="art" aria-hidden="true"><span class="disc"></span></span>'+
+    '<span class="slipname">'+p.name+'</span><span class="verb">'+p.title+'</span><span class="who">'+p.contact+icon('arrow')+'</span></span></button>'
+}
+function group(name) { return seed.filter(p => p.group === name) }
+function drawList() {
+  if (view==='settings') return
+  if (view==='practices') {
+    list.innerHTML = '<h1>Practices</h1><input type="search" aria-label="Search practices or contacts" placeholder="Search practices or contacts"><div id="results"></div>'
+    const field = $('input[type=search]')
+    field.value = search
+    field.oninput = () => { search = field.value; filterList() }
+    filterList()
+    return
+  }
+  const urgent = group('urgent'), follow = group('follow')
+  list.innerHTML = '<h1>Today</h1><p class="muted count">'+urgent.length+' time-sensitive · '+follow.length+' follow-ups</p>'+
+    (urgent.length ? '<div class="label">Needs attention</div><div class="deck">'+urgent.map(slip).join('')+'</div>' : '')+
+    (follow.length ? '<div class="label">Follow up soon</div>'+follow.map(row).join('') : '')+
+    (!urgent.length && !follow.length ? '<h3 class="rule">All caught up</h3>' : '')+
+    ['later','completed'].map(key=>'<details><summary>'+(key==='later'?'Later':'Completed')+' ('+group(key).length+')</summary>'+
+      (group(key).map(row).join('') || '<p class="muted">No items</p>')+'</details>').join('')
+  firstPaint = false
+  drawDetail()
+}
+function filterList() {
+  const results = seed.filter(p=>[p.name,...p.people.flat()].join(' ').toLowerCase().includes(search.trim().toLowerCase()))
+    .sort((a,b)=>a.name.localeCompare(b.name))
+  $('#results').innerHTML = results.map(row).join('') || '<p class="muted">No matching practices</p>'
+  if (!results.includes(selected)) selected = results[0]
+  drawDetail()
+}
+function drawDetail() {
+  for (const button of list.querySelectorAll('[data-id]')) {
+    if (button.dataset.id===selected?.id) button.setAttribute('aria-current','true')
+    else button.removeAttribute('aria-current')
+  }
+  if (!selected) { detail.innerHTML = '<p>Choose a practice to see its history.</p>'; return }
+  const p = selected, active = ['urgent','follow'].includes(p.group)
+  const label = {urgent:'Time-sensitive',follow:'Next action',later:'Later',completed:'Completed',quiet:'Relationship'}[p.group]
+  const evidence = p.events.filter(e=>p.evidence.includes(e[0]))
+  const anchor = p.events.find(e=>e[0]===p.anchor) || evidence[0]
+  const action = p.draft ? icon('mail')+'Draft reply' : icon('add')+'Log update'
+  detail.innerHTML = '<button class="back" data-do="back">'+icon('back')+'Back</button>'+
+    '<div class="nameband"><div><h3 tabindex="-1">'+p.name+'</h3><p class="meta">'+p.status+' · Last contact '+prettyDate(p.last)+'</p></div>'+
+    '<button class="outline" data-do="log">'+icon('add')+'Log interaction</button></div>'+
+    '<section class="rule"><p class="kicker">'+label+'</p><h2>'+p.title+'</h2><p class="reason">'+p.reason+'</p>'+
+    (anchor?'<blockquote><div class="timestamp">'+prettyDate(anchor[4])+' · '+anchor[3]+' · '+anchor[2]+'</div>“'+anchor[5]+'”</blockquote>':'')+
+    '<details><summary>View evidence ('+evidence.length+')</summary>'+evidence.map(e=>'<div class="event"><small>'+prettyDate(e[4])+' · '+e[3]+' · '+e[2]+'</small>'+e[5]+'</div>').join('')+'</details>'+
+    '<div class="controls">'+(active?'<button class="primary" data-do="'+(p.draft?'draft':'log')+'">'+action+'</button>'+
+      '<button class="outline" data-do="snooze">'+icon('clock')+'Snooze</button><button data-do="done">'+icon('check')+'Done</button>':
+      p.group==='completed'||p.previous?'<button class="outline" data-do="reopen">Reopen</button>':
+      p.group==='later'?'<button class="outline" data-do="snooze">Set reminder</button>':'')+'</div></section>'+
+    '<section class="rule"><div class="sectiontitle">Relationship brief</div><p>'+p.summary+'</p></section>'+
+    '<section class="rule"><div class="sectiontitle">Contacts</div>'+p.people.map(([name,email,role])=>'<div class="person"><div class="avatar">'+
+      name.split(' ').map(s=>s[0]).join('')+'</div><div>'+name+'<small>'+role+' · '+email+'</small></div></div>').join('')+'</section>'+
+    '<details class="rule"><summary>Interaction history ('+p.events.length+')</summary>'+p.events.map(e=>'<div class="event"><small>'+
+      prettyDate(e[4])+' · '+e[3]+' · '+e[2]+'</small>'+e[5]+'</div>').join('')+'</details>'
+  detail.scrollTop = 0
+}
+function showView(next) {
+  if (view!==next) play('tab')
+  view = next
+  document.body.dataset.view = view
+  document.body.dataset.detail = 'false'
+  document.querySelectorAll('nav button').forEach((button,index)=>{
+    if (button.dataset.tab===next) {
+      button.setAttribute('aria-current','page')
+      $('#thumb').style.transform = 'translateX('+index*100+'%)'
+    } else button.removeAttribute('aria-current')
+  })
+  if (view==='today' && (!selected || selected.group==='quiet')) selected = group('urgent')[0] || group('follow')[0] || seed[0]
+  window.scrollTo(0,0)
+  drawList()
+}
+document.querySelectorAll('[data-tab]').forEach(button=>button.onclick = ()=>showView(button.dataset.tab))
+list.onclick = event => {
+  const button = event.target.closest('[data-id]')
+  if (!button) return
+  const next = byId(button.dataset.id)
+  if (next.group==='urgent' && (selected!==next || narrow.matches)) play('open')
+  returnY = scrollY
+  selected = next
+  document.body.dataset.detail = 'true'
+  drawDetail()
+  if (narrow.matches) { window.scrollTo(0,0); detail.querySelector('h3').focus({preventScroll:true}) }
+  if (!reduced.matches) detail.animate([{opacity:.6,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:180})
+}
+function preview(title, content, button, onConfirm) {
+  modal.innerHTML = '<h2 id="dialog-title">'+title+'</h2><p class="muted count">Design preview · No data leaves this tab</p><div class="rule">'+content+
+    '</div><div class="controls"><button class="primary" id="confirm">'+button+'</button><button id="close">Cancel</button></div>'
+  $('#close').onclick = ()=>modal.close()
+  $('#confirm').onclick = ()=>{ modal.close(); onConfirm?.() }
+  modal.showModal()
+}
+function notice(message, undo) {
+  const box = $('#notice')
+  box.innerHTML = '<span>'+message+'</span><button>'+(undo?'Undo':'Close')+'</button>'
+  box.querySelector('button').onclick = ()=>{ box.replaceChildren(); undo?.() }
+}
+function move(p, groupName) {
+  const previous = p.group
+  p.previous ||= previous
+  p.group = groupName
+  play('settle')
+  if (view==='today') selected = group('urgent')[0] || group('follow')[0] || p
+  drawList()
+  notice(groupName==='completed'?'Marked done':'Reminder set for tomorrow',()=>{
+    p.group = previous
+    delete p.previous
+    selected = p
+    drawList()
+  })
+}
+detail.onclick = async event => {
+  const button = event.target.closest('[data-do]')
+  if (!button) return
+  const p = selected
+  switch(button.dataset.do) {
+    case 'back':
+      document.body.dataset.detail = 'false'
+      window.scrollTo(0,returnY)
+      list.querySelector('[aria-current]')?.focus({preventScroll:true})
+      break
+    case 'done': {
+      const active = list.querySelector('[aria-current]')
+      if (active && !narrow.matches && !reduced.matches) {
+        button.disabled = true
+        await active.animate([{opacity:1},{opacity:.1,transform:'translateY(6px)'}],{duration:140}).finished
+        if (selected!==p || !button.isConnected || view==='settings') { button.disabled=false; return }
+      }
+      move(p,'completed')
+      break
+    }
+    case 'snooze':
+      preview('Set a reminder','<p>'+p.name+'</p><p class="muted">Tomorrow · 2 Sep 2026</p>','Save reminder',()=>move(p,'later'))
+      break
+    case 'reopen':
+      p.group = p.previous || p.initial
+      delete p.previous
+      $('#notice').replaceChildren()
+      drawList()
+      break
+    case 'draft':
+      preview('Draft reply','<p>To '+p.contact+'</p><textarea aria-label="Draft body">'+escapeText(p.draft)+'</textarea>','Keep in preview',()=>{
+        p.draft = modal.querySelector('textarea').value || p.draft
+        notice('Draft kept in this tab')
+      })
+      break
+    case 'log':
+      preview('Log interaction','<p>'+p.name+'</p><label>Notes<textarea placeholder="What happened?"></textarea></label><p class="muted">This study previews the note editor. Use the app to save interactions.</p>','Close preview')
+      break
+  }
+}
+for (const button of document.querySelectorAll('[data-sample]')) button.onclick = ()=>{
+  const voice = button.dataset.sample==='voice'
+  preview(voice?'Review transcript':'Review email','<p>Oak &amp; Pine Family Dental</p><p class="muted">Megan Brooks · 1 Sep 2026</p>'+
+    '<textarea aria-label="Sample note">Megan says the delay returned this morning and asks for a callback.</textarea>'+
+    '<p>Context only</p><small>Preview only. No interaction will be saved.</small>','Close preview')
+}
+drawList()
+</script>
+</body>
+</html>

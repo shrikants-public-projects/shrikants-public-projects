@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#f0f1f3" />
+<script>
+try {
+  const preferences = JSON.parse(localStorage.getItem('rounds.preferences.v1') || '{}');
+  const mode = preferences.theme;
+  document.documentElement.dataset.scenery = preferences.scenery === false ? 'off' : 'on';
+  const dark = mode === 'dark' || (mode !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#101216' : '#f0f1f3';
+} catch {}
+</script>
+<title>Rounds — Practice relationships</title>
+</head>
+<body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body>
+</html>
