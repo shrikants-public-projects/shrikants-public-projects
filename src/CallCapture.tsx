@@ -42,7 +42,7 @@ export function CallCapture({practice,generation,close,done}:{practice:Practice;
       const mic=await navigator.mediaDevices.getUserMedia({audio:true})
       if(r.closing){mic.getTracks().forEach(t=>t.stop());return}r.streams.push(mic)
       if(!mic.getAudioTracks().length)throw Error('No microphone audio was returned.')
-      const ctx=new AudioContext();r.context=ctx;await ctx.audioWorklet.addModule('/audio/pcm-worklet.js')
+      const ctx=new AudioContext();r.context=ctx;await ctx.audioWorklet.addModule(import.meta.env.BASE_URL+'audio/pcm-worklet.js')
       const node=new AudioWorkletNode(ctx,'rounds-pcm',{numberOfInputs:2,numberOfOutputs:1,outputChannelCount:[1]});r.node=node
       ctx.createMediaStreamSource(new MediaStream(mic.getAudioTracks())).connect(node,0,0)
       ctx.createMediaStreamSource(new MediaStream(shared.getAudioTracks())).connect(node,0,1)
@@ -117,3 +117,4 @@ export function CallCapture({practice,generation,close,done}:{practice:Practice;
     {error&&<p role="alert" className="form-error">{error}</p>}
   </aside>
 }
+

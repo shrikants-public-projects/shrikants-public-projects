@@ -5,7 +5,7 @@ import { matchingPractices, Practices } from './Practices'
 import { PracticeDetail } from './PracticeDetail'
 import { DateSheet, DraftSheet, LogSheet, RefreshSheet, SnoozeSheet } from './Sheets'
 import { formatDate } from './format'
-import { api, pairBrowser } from './api'
+import { api, pairBrowser, isDemo } from './api'
 import { addDays } from '../shared/domain.mjs'
 import type { Draft, Practice, Snapshot } from './types'
 import { Settings } from './Settings'
@@ -53,6 +53,7 @@ export function App() {
     return () => { controller.abort(); window.removeEventListener('popstate', onPop) }
   }, [])
   useEffect(()=>{
+    if (isDemo) return
     const controller=new AbortController()
     let events:EventSource|undefined,queued:ReturnType<typeof setTimeout>|undefined
     const refresh=async()=>{
@@ -200,6 +201,7 @@ export function App() {
       <button className="theme-button" aria-label={'Switch to '+(resolveTheme(prefs.theme)==='dark'?'light':'dark')+' mode'} onClick={e=>{playCue('tab');void setTheme(resolveTheme(currentPreferences().theme)==='dark'?'light':'dark',e.currentTarget)}}>{resolveTheme(prefs.theme)==='dark'?<Sun size={20}/>:<Moon size={20}/>}</button>
       </div>
     </header>
+    {isDemo && <p className="demo-strip">Interactive demo · Synthetic data only · Changes reset on reload · <a href="https://github.com/shrikants-public-projects/shrikants-public-projects">Full local app ↗</a></p>}
     <main className={'workspace' + (route.id ? ' show-detail' : '') + (route.view==='settings'?' settings-workspace':'')}>
       {route.view==='settings' && snapshot ? <Settings prefs={prefs} snapshot={snapshot} onSnapshot={setSnapshot} notify={message=>setNotice({message})} onSaved={()=>playCue('settle')} focusReview={focusReview}/> : <>
       <section className="panel list-panel" aria-label="Practice list">
@@ -245,3 +247,4 @@ export function App() {
       submit={() => update('/practices/' + active.id + '/refresh', { consent: true }, 'AI insight refreshed.')} />}
   </div>
 }
+

@@ -94,3 +94,17 @@ The local suite covers CRM behaviors, persistence, migration, capture deduplicat
 See [verification notes](docs/verification.md) for results, clean-source setup checks and outstanding browser/provider checks. [Audio credits](docs/audio-credits.md) and [landscape notes](public/scenes/README.md) explain the bundled assets. Earlier design briefs and the motion study in `docs/` are historical development material; this README and the walkthrough describe the submitted app.
 
 Implemented with Codex assistance. For a multi-owner deployment, the main next steps would be authentication and authorization, backup/restore, retention controls, stronger handling of sensitive content, and real-provider and browser verification.
+
+## Public browser demo
+
+[Open the GitHub Pages demo](https://shrikants-public-projects.github.io/shrikants-public-projects/).
+
+The static preview uses the same UI and synthetic seed records, reviewed fixture insights, and prioritization rules. It supports browsing, interaction logging, drafting, snoozing, photo previews, and sample email/transcript import and review. Changes are held in memory in the current tab and are cleared by reload or demo reset. Appearance preferences remain local. Real Gmail, AI, agent connections, microphone recording, and speech recognition require the full local application. Do not enter real customer or patient information in the public demo.
+
+```sh
+npm ci
+npm run build:demo
+npm run preview:demo
+```
+
+To deploy: in the GitHub repository, select Settings → Pages → Source → GitHub Actions, then run the **Deploy Rounds demo** workflow. The normal `npm run build` and `npm start` are unaffected.

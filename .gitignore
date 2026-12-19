@@ -28,3 +28,5 @@ dist/
 recordings/
 credentials.json
 client_secret*.json
+
+dist-demo/

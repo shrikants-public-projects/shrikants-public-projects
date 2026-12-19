@@ -1,5 +1,5 @@
 import { useEffect,useState } from 'react'
-import { api } from './api'
+import { api, isDemo } from './api'
 type Client={id:string;label:string;expires:number;verified:boolean;lastRequest:string|null}
 type Request={id:string;clientId:string;label:string;kind:'call'|'inbox_sync';state:string}
 type Status={clients:Client[];requests:Request[]}
@@ -9,8 +9,8 @@ export function AgentConnections({generation}:{generation:string}) {
   useEffect(()=>{void load();const t=setInterval(load,5000);return()=>clearInterval(t)},[generation])
   async function change(path:string,data:object){try{setError('');const result=await api<{token?:string}>(path,{method:'POST',generation,data});if(result.token)setToken(result.token);await load()}catch(e){setError((e as Error).message)}}
   const url='http://localhost:3001/mcp'
-  return <><h2>Agent connections</h2><div className="connection-box"><p className="muted">Pair local Claude Code or Codex. Agents can request captures and propose notes using an excerpt you explicitly share; they cannot record or save interactions.</p>
-    <form className="agent-pairing" onSubmit={e=>{e.preventDefault();if(label.trim())void change('/bridge/connect',{label})}}><label className="field">Client name<input value={label} onChange={e=>setLabel(e.target.value)} maxLength={200}/></label><button type="submit" className="button primary" disabled={!label.trim()}>Enable local MCP</button></form>
+  return <><h2>Agent connections</h2><div className="connection-box"><p className="muted">{isDemo?"Available in the full local app only. ":""}Pair local Claude Code or Codex. Agents can request captures and propose notes using an excerpt you explicitly share; they cannot record or save interactions.</p>
+    <form className="agent-pairing" onSubmit={e=>{e.preventDefault();if(label.trim())void change('/bridge/connect',{label})}}><label className="field">Client name<input value={label} onChange={e=>setLabel(e.target.value)} maxLength={200}/></label><button type="submit" className="button primary" disabled={isDemo||!label.trim()}>Enable local MCP</button></form>
     {token&&<div className="token-box"><p>Copy this token into the client's private environment. It is displayed once.</p><input aria-label="Connection token" readOnly value={token}/><div className="actions"><button className="button" onClick={()=>navigator.clipboard.writeText(token).catch(()=>setError('Copy the token manually.'))}>Copy token</button><button className="button quiet" onClick={()=>setToken('')}>Hide token</button></div></div>}
     {status.clients.map(c=><div className="setting" key={c.id}><div><strong>{c.label}</strong><p className="muted">{c.verified?'Verified handshake':'Enabled · awaiting handshake'}{c.lastRequest?' · Last request '+new Date(c.lastRequest).toLocaleTimeString():''}</p></div><button className="button" onClick={()=>void change('/bridge/revoke',{id:c.id})}>Revoke</button></div>)}
     <details className="evidence-fold"><summary>Client setup</summary><p className="muted">Set the token environment variable privately, then configure the client with the appropriate template.</p><pre>{`[mcp_servers.rounds]\nurl = "${url}"\nbearer_token_env_var = "ROUNDS_CODEX_TOKEN"`}</pre><pre>{JSON.stringify({mcpServers:{rounds:{type:'http',url,headers:{Authorization:'Bearer ${ROUNDS_CLAUDE_TOKEN}'}}}},null,2)}</pre></details>
@@ -31,3 +31,4 @@ export function AgentReview({id,generation,apply,blocked}:{id:string;generation:
     {proposals.map(p=><div className="transcript-box" key={p.id}><p>{p.notes}</p><p className="muted">{p.outcome}{p.actionText?' · '+p.actionText:''}</p>{p.evidence.map((e,i)=><blockquote key={i}>{e.quote}</blockquote>)}<button type="button" className="button" onClick={()=>apply(p)}>Apply suggestion</button></div>)}{error&&<p role="alert">{error}</p>}
   </details>
 }
+

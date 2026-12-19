@@ -9,6 +9,8 @@
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "build": "vite build",
+    "build:demo": "vite build --mode demo",
+    "preview:demo": "vite preview --outDir dist-demo --host localhost",
     "start": "node --env-file-if-exists=.env server/index.mjs",
     "test": "node --test tests/*.test.mjs",
     "eval": "node --env-file-if-exists=.env scripts/eval.mjs"
@@ -23,3 +25,4 @@
     "vite": "8.3.1"
   }
 }
+

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { isDemo } from './api'
 import { Mic, Square } from 'lucide-react'
 import type { Preferences } from './preferences'
 import { setListening } from './sound'
@@ -59,12 +60,12 @@ export function VoiceNotes({ prefs, insert, busy }: { prefs:Preferences; insert:
   if (!prefs.voice) return <p className="muted">Enable voice notes in Settings to dictate a recap.</p>
   return <div className="transcript-box">
     <div className="meta"><Mic size={16}/> Dictate a recap {phase==='listening' && <span className="voice-status" role="status">Listening · {elapsed}s</span>}</div>
-    {prefs.remoteSpeech && phase==='ready' && <label className="check-field"><input type="checkbox" checked={remote} onChange={event=>setRemote(event.target.checked)}/> Allow the browser's recognition service for this session. Audio may leave this device.</label>}
+    {!isDemo && prefs.remoteSpeech && phase==='ready' && <label className="check-field"><input type="checkbox" checked={remote} onChange={event=>setRemote(event.target.checked)}/> Allow the browser's recognition service for this session. Audio may leave this device.</label>}
     {(phase==='listening'||phase==='review') && <label className="field">{phase==='listening'?'Live transcript':'Review transcript'}<textarea value={transcript} readOnly={phase==='listening'} onChange={event=>setTranscript(event.target.value)}/></label>}
     {phase==='listening' && interim && <p className="muted">Recognizing: {interim}</p>}
     {error && <p className="form-error" role="alert">{error}</p>}
     <div className="actions">
-      {phase==='ready' && <><button type="button" className="button" disabled={busy} onClick={()=>void start()}><Mic size={16}/> Start dictation</button>
+      {phase==='ready' && <><button type="button" className="button" disabled={isDemo||busy} onClick={()=>void start()}><Mic size={16}/> {isDemo?'Dictation (local app)':'Start dictation'}</button>
         {canInstall && <button type="button" className="button" onClick={()=>void start(true)}>Download language pack</button>}
         <button type="button" className="button quiet" onClick={()=>{setTranscript('Megan says the delay returned this morning and asks for a callback.');setPhase('review');setError('')}}>Try sample transcript</button></>}
       {phase==='starting' && <span className="muted">Preparing recognition…</span>}
@@ -74,3 +75,5 @@ export function VoiceNotes({ prefs, insert, busy }: { prefs:Preferences; insert:
     </div>
   </div>
 }
+
+

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Mail, Volume2, Mic } from 'lucide-react'
-import { api } from './api'
+import { api, isDemo } from './api'
 import { currentPreferences, setTheme, updatePreferences } from './preferences'
 import type { Preferences } from './preferences'
 import { playCue, silence, unlockAudio } from './sound'
@@ -135,6 +135,7 @@ export function Settings({ prefs,snapshot,onSnapshot,notify,onSaved,focusReview 
     <div className="setting"><div><strong><Volume2 size={18}/> Interface sounds</strong><p className="muted">Quiet feedback for opening, switching and saving.</p></div><button className="chip" aria-pressed={prefs.sounds} onClick={()=>{updatePreferences({sounds:!prefs.sounds});if(!currentPreferences().sounds)silence();else playCue('tab')}}>{prefs.sounds?'On':'Off'}</button></div>
     <div className="setting"><label htmlFor="sound-volume">Volume</label><div className="setting-controls"><input id="sound-volume" type="range" min={0} max={100} value={prefs.volume} onChange={e=>{updatePreferences({volume:Number(e.target.value)});if(!Number(e.target.value))silence()}}/><span className="muted">{prefs.volume}%</span><button className="button" onClick={()=>playCue('settle',true)}>Preview sound</button></div></div>
     <h2>Interaction capture</h2>
+    {isDemo&&<p className="muted">Live integrations are disabled in this public demo. Try sample email or transcript imports; entries stay in this tab and reset when reloaded.</p>}
     <div className="setting"><div><strong>Call recording</strong><p className="muted">Open a practice to capture microphone and shared browser-tab audio, or import a transcript for review.</p></div></div>
     <div className="setting"><div><strong><Mic size={18}/> Voice notes</strong><p className="muted">Dictate a recap after a conversation. Review before saving.</p></div><button className="chip" aria-pressed={prefs.voice} onClick={()=>updatePreferences({voice:!prefs.voice})}>{prefs.voice?'On':'Off'}</button></div>
     {prefs.voice&&<><div className="setting"><span>Recognition language</span><div className="setting-controls">{[['en-IN','English (India)'],['en-US','English (US)']].map(([value,name])=><button key={value} className="chip" aria-pressed={prefs.language===value} onClick={()=>updatePreferences({language:value})}>{name}</button>)}</div></div>
@@ -147,7 +148,7 @@ export function Settings({ prefs,snapshot,onSnapshot,notify,onSaved,focusReview 
     <h2>Gmail</h2>
     {new URLSearchParams(location.search).has('mail')&&!mail?.connected&&<p className="muted">Connection did not finish. You can retry.</p>}
     <div className="setting"><div><strong>{mail?.connected?'Connected · '+mail.account:mail?.configured?'Disconnected':mail?'Needs setup':'Checking configuration…'}</strong><p className="muted">{mail?.connected?'Session credentials are kept in server memory. Reconnect after restart.':'Read-only mailbox access. A selected label limits what Rounds imports. Use a synthetic test mailbox.'}</p></div>{mail?.connected&&<button className="button" onClick={()=>interruptSync('/gmail/disconnect')}>Disconnect</button>}</div>
-    {mail&&!mail.connected&&<>{!mail.configured?<p className="muted">Configure GMAIL_CLIENT_ID and GMAIL_CLIENT_SECRET in .env. See README for the callback URL and setup.</p>:<><label className="check-field"><input type="checkbox" checked={synthetic} onChange={e=>setSynthetic(e.target.checked)}/> I am using a synthetic test inbox. Google grants mailbox-wide read access.</label><button className="button" disabled={!synthetic||busy} onClick={connect}>Connect Gmail</button></>}</>}
+    {mail&&!mail.connected&&<>{!mail.configured?<p className="muted">{isDemo?'Available in the full local application.':'Configure GMAIL_CLIENT_ID and GMAIL_CLIENT_SECRET in .env. See README for the callback URL and setup.'}</p>:<><label className="check-field"><input type="checkbox" checked={synthetic} onChange={e=>setSynthetic(e.target.checked)}/> I am using a synthetic test inbox. Google grants mailbox-wide read access.</label><button className="button" disabled={!synthetic||busy} onClick={connect}>Connect Gmail</button></>}</>}
     {mail?.connected&&<div className="form-stack">
       <label className="field">Label<select value={label} onChange={e=>{setLabel(e.target.value);setAuto(false)}}><option value="">Choose a label</option>{mail.labels.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
       <label className="check-field"><input type="checkbox" checked={auto} onChange={e=>setAuto(e.target.checked)}/> Auto-log exact contact matches as context. All other mail requires review.</label>
@@ -163,3 +164,5 @@ export function Settings({ prefs,snapshot,onSnapshot,notify,onSaved,focusReview 
     {modal&&modal!=='import'&&<ReviewForm capture={modal} snapshot={snapshot} close={close} submit={data=>mutate('/captures/'+modal.id+'/accept',data,true)} ignore={()=>mutate('/captures/'+modal.id+'/ignore')} advance={()=>void advanceCapture()} busy={busy} error={error}/>}
   </section>
 }
+
+

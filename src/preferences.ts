@@ -32,7 +32,7 @@ const listeners = new Set<(value: Preferences) => void>()
 const sceneLoads=new Map<string,Promise<void>>()
 function warmScene(mode:'light'|'dark'){
   const cached=sceneLoads.get(mode);if(cached)return cached
-  const img=new Image();img.src='/scenes/valley-'+(mode==='dark'?'night':'day')+'.webp'
+  const img=new Image();img.src=import.meta.env.BASE_URL+'scenes/valley-'+(mode==='dark'?'night':'day')+'.webp'
   const load=img.decode().catch(()=>{});sceneLoads.set(mode,load);return load
 }
 function publish(next: Preferences, persist: boolean) {
@@ -98,3 +98,4 @@ if(preferences.scenery){
   const idle=()=>{if(!(navigator as any).connection?.saveData&&preferences.scenery)void warmScene(initial==='dark'?'light':'dark')}
   if('requestIdleCallback' in window)window.requestIdleCallback(idle,{timeout:3000});else setTimeout(idle,1200)
 }
+

@@ -286,4 +286,8 @@ dialog { background:var(--paper); box-shadow:var(--shadow); }
 .photo-button { min-height:34px;padding:0 8px;font-size:12px;gap:5px; }
 .photo-remove { width:32px;height:34px; }
 .practice-image-editor .form-error { max-width:150px; }
-@media(max-width:440px) { .practice-identity { gap:12px; } .practice-portrait { width:58px;height:58px; } }
+@media(max-width:440px) { .practice-identity { gap:12px; } .practice-portrait { width:58px;height:58px; } }.demo-strip { max-width:1096px; margin:-7px auto 14px; text-align:center; font-size:12px; color:var(--ink); padding:7px 12px; border-radius:12px; background:var(--glass); backdrop-filter:blur(12px); }
+.demo-strip a { color:inherit; text-underline-offset:3px; }
+.frame:has(.demo-strip) .workspace { height:calc(100dvh - 155px); }
+@media(max-width:900px){.frame:has(.demo-strip) .workspace{height:auto}.demo-strip{margin:4px auto 10px;}}
+
